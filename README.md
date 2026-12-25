@@ -1,27 +1,29 @@
 # Luna.Sdk
 
-Hợp đồng (contract) để nhà phát triển bên thứ ba viết **tool/plugin in-process** cho [Luna Copilot](https://fizibox.com) — nền tảng AI vận hành doanh nghiệp của Fizibox.
+Tài liệu và mã mẫu để nhà phát triển bên thứ ba thêm tool cho [Luna Copilot](https://fizibox.com) — nền tảng AI vận hành doanh nghiệp của Fizibox. Repo này có hai phần:
 
-> **English:** Contracts for third-party developers to build in-process AI tools/plugins for Luna Copilot (Fizibox). Built on Microsoft Semantic Kernel, .NET 10.
+- **Remote tool** — hệ thống của bạn chạy một máy chủ MCP, Luna gọi qua HTTPS: [hướng dẫn](https://github.com/Fizibox-Corp/Luna.Sdk/blob/main/docs/remote-tool-mcp.md) và [máy chủ mẫu chạy được](https://github.com/Fizibox-Corp/Luna.Sdk/blob/main/samples/Luna.McpServer.Sample/Program.cs). Tự làm được, bằng ngôn ngữ bất kỳ.
+- **Plugin trong tiến trình** — gói NuGet `Fizibox.Luna.Sdk` (hợp đồng .NET 10 trên Microsoft Semantic Kernel) và [plugin mẫu](https://github.com/Fizibox-Corp/Luna.Sdk/blob/main/samples/Luna.Sdk.Sample/SamplePlugin.cs). Chỉ chạy khi Fizibox duyệt và cài đặt.
 
-Gói NuGet: `Fizibox.Luna.Sdk`
+> **English:** Docs and samples for extending Luna Copilot (Fizibox) with your own tools. Start with the [remote tool guide](https://github.com/Fizibox-Corp/Luna.Sdk/blob/main/docs/remote-tool-mcp.md) (an MCP server you host, any language). The `Fizibox.Luna.Sdk` NuGet package contains the contracts for in-process plugins, which run only after Fizibox reviews and installs them.
 
 ## Chọn đường tích hợp trước khi bắt đầu
 
 Luna có hai cách để thêm tool. **Phần lớn nhu cầu nên dùng cách thứ nhất** — tự làm được, không cần Fizibox cài đặt gì.
 
-| | Remote tool (MCP / HTTP) + Developer API | Plugin trong tiến trình — gói này |
+| | Remote tool (MCP / HTTP) + Developer API | Plugin trong tiến trình (`Fizibox.Luna.Sdk`) |
 |---|---|---|
 | Mã chạy ở đâu | Máy chủ của bạn | Trong tiến trình Luna |
 | Ai bật | Owner / Admin của tổ chức, tại **Quản trị tổ chức › Developer Portal** | Fizibox, theo thỏa thuận riêng |
-| Cần gì | Tổ chức đang dùng Luna + khóa API tạo ở Developer Portal | Fizibox duyệt, ký số và cài plugin lên Luna |
+| Cần gì | Tổ chức đang dùng Luna + token do Luna cấp ở Developer Portal | Fizibox duyệt, ký số và cài plugin lên Luna |
 | Ngôn ngữ | Bất kỳ | .NET 10 |
+| Bắt đầu | [docs/remote-tool-mcp.md](https://github.com/Fizibox-Corp/Luna.Sdk/blob/main/docs/remote-tool-mcp.md) | Phần còn lại của trang này |
 
 - **Chưa có tổ chức trên Luna?** Đăng ký qua [Microsoft Marketplace](https://marketplace.microsoft.com/en-us/product/fizibox_com.fizibox_luna) hoặc liên hệ Fizibox tại [fizibox.com](https://fizibox.com).
-- **Khóa API** (`luna_sk_…`) dùng cho Developer API, webhook và remote tool; tài liệu chi tiết nằm ngay trong Developer Portal của tổ chức. Gói SDK này **không dùng khóa nào**.
+- **Token và khóa** đều do Owner / Admin tự tạo ở Developer Portal: token `luna_mcp_…` để Luna gọi máy chủ MCP của bạn; khóa API `luna_sk_…` khi hệ thống của bạn cần gọi ngược Developer API của Luna. Gói SDK plugin trong tiến trình **không dùng token hay khóa nào**.
 - **Plugin trong tiến trình**: ai cũng tải gói và biên dịch được, nhưng plugin chỉ chạy sau khi Fizibox duyệt và cài đặt (xem mục «Đưa plugin lên Luna» bên dưới). Muốn chạy thử cần môi trường thử do Fizibox cấp — hãy liên hệ trước khi đầu tư viết plugin.
 
-## Gói này có gì
+## Gói `Fizibox.Luna.Sdk` có gì
 
 | Kiểu | Vai trò |
 |---|---|

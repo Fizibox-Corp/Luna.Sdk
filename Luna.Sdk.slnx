@@ -1,4 +1,5 @@
 <Solution>
   <Project Path="src/Luna.Sdk/Luna.Sdk.csproj" />
   <Project Path="samples/Luna.Sdk.Sample/Luna.Sdk.Sample.csproj" />
+  <Project Path="samples/Luna.McpServer.Sample/Luna.McpServer.Sample.csproj" />
 </Solution>

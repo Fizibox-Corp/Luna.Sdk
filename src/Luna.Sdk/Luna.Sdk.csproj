@@ -7,7 +7,7 @@
 	<RootNamespace>Teller.Services.Tools</RootNamespace>
 	<AssemblyName>Luna.Sdk</AssemblyName>
 	<PackageId>Fizibox.Luna.Sdk</PackageId>
-	<Version>2026.12.309.3</Version>
+	<Version>2026.12.309.4</Version>
 	<Authors>Fizibox Corp</Authors>
 	<Description>Hợp đồng (contract) để nhà phát triển bên thứ ba viết tool/plugin in-process cho Luna Copilot.</Description>
 	<GenerateDocumentationFile>true</GenerateDocumentationFile>

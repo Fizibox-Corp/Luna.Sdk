@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+	<TargetFramework>net10.0</TargetFramework>
+	<Nullable>enable</Nullable>
+	<ImplicitUsings>enable</ImplicitUsings>
+	<IsPackable>false</IsPackable>
+	<Description>Máy chủ MCP mẫu để Luna gọi như một remote tool: một hàm đọc, một hàm ghi, kiểm token do Luna cấp.</Description>
+  </PropertyGroup>
+
+  <ItemGroup>
+	<PackageReference Include="ModelContextProtocol.AspNetCore" Version="2.2.0" />
+  </ItemGroup>
+
+</Project>
