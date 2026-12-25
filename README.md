@@ -6,6 +6,21 @@ Hợp đồng (contract) để nhà phát triển bên thứ ba viết **tool/pl
 
 Gói NuGet: `Fizibox.Luna.Sdk`
 
+## Chọn đường tích hợp trước khi bắt đầu
+
+Luna có hai cách để thêm tool. **Phần lớn nhu cầu nên dùng cách thứ nhất** — tự làm được, không cần Fizibox cài đặt gì.
+
+| | Remote tool (MCP / HTTP) + Developer API | Plugin trong tiến trình — gói này |
+|---|---|---|
+| Mã chạy ở đâu | Máy chủ của bạn | Trong tiến trình Luna |
+| Ai bật | Owner / Admin của tổ chức, tại **Quản trị tổ chức › Developer Portal** | Fizibox, theo thỏa thuận riêng |
+| Cần gì | Tổ chức đang dùng Luna + khóa API tạo ở Developer Portal | Fizibox duyệt, ký số và cài plugin lên Luna |
+| Ngôn ngữ | Bất kỳ | .NET 10 |
+
+- **Chưa có tổ chức trên Luna?** Đăng ký qua [Microsoft Marketplace](https://marketplace.microsoft.com/en-us/product/fizibox_com.fizibox_luna) hoặc liên hệ Fizibox tại [fizibox.com](https://fizibox.com).
+- **Khóa API** (`luna_sk_…`) dùng cho Developer API, webhook và remote tool; tài liệu chi tiết nằm ngay trong Developer Portal của tổ chức. Gói SDK này **không dùng khóa nào**.
+- **Plugin trong tiến trình**: ai cũng tải gói và biên dịch được, nhưng plugin chỉ chạy sau khi Fizibox duyệt và cài đặt (xem mục «Đưa plugin lên Luna» bên dưới). Muốn chạy thử cần môi trường thử do Fizibox cấp — hãy liên hệ trước khi đầu tư viết plugin.
+
 ## Gói này có gì
 
 | Kiểu | Vai trò |
@@ -75,8 +90,6 @@ public sealed class WeatherTools
 ## Đưa plugin lên Luna
 
 Luna chỉ nạp plugin **đã được Fizibox duyệt và ký**: tệp phải có trong danh sách cho phép, khớp SHA-256 đã đăng ký và mang chữ ký số của Fizibox. Thiếu một điều kiện là plugin không được nạp. Gửi mã nguồn hoặc bản build để duyệt qua [fizibox.com](https://fizibox.com).
-
-Muốn tích hợp mà không chạy mã trong Luna, dùng Developer API (HTTP) hoặc remote tool qua MCP — tài liệu có trong Cổng nhà phát triển của Luna.
 
 ## Ghi chú
 
