@@ -1,0 +1,36 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+	<TargetFramework>net10.0</TargetFramework>
+	<Nullable>enable</Nullable>
+	<ImplicitUsings>enable</ImplicitUsings>
+	<RootNamespace>Teller.Services.Tools</RootNamespace>
+	<AssemblyName>Luna.Sdk</AssemblyName>
+	<PackageId>Fizibox.Luna.Sdk</PackageId>
+	<Version>2026.12.309.2</Version>
+	<Authors>Fizibox Corp</Authors>
+	<Description>Hợp đồng (contract) để nhà phát triển bên thứ ba viết tool/plugin in-process cho Luna Copilot.</Description>
+	<GenerateDocumentationFile>true</GenerateDocumentationFile>
+	<NoWarn>$(NoWarn);CS1591</NoWarn>
+	<PackageLicenseExpression>Apache-2.0</PackageLicenseExpression>
+	<PackageReadmeFile>README.md</PackageReadmeFile>
+	<PackageProjectUrl>https://github.com/Fizibox-Corp/Luna.Sdk</PackageProjectUrl>
+	<RepositoryUrl>https://github.com/Fizibox-Corp/Luna.Sdk</RepositoryUrl>
+	<RepositoryType>git</RepositoryType>
+	<PackageTags>luna;fizibox;semantic-kernel;plugin;ai-agent</PackageTags>
+	<Copyright>Copyright (c) Fizibox Corp</Copyright>
+  </PropertyGroup>
+
+  <ItemGroup>
+	<None Include="..\..\README.md" Pack="true" PackagePath="\" />
+  </ItemGroup>
+
+  <ItemGroup>
+	<FrameworkReference Include="Microsoft.AspNetCore.App" />
+  </ItemGroup>
+
+  <ItemGroup>
+	<PackageReference Include="Microsoft.SemanticKernel.Abstractions" Version="1.81.0" />
+  </ItemGroup>
+
+</Project>

@@ -1,0 +1,30 @@
+# Build + pack mỗi lần push/PR. Phát hành lên nuget.org khi đẩy tag v* và repo có secret NUGET_API_KEY.
+name: ci
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+      - run: dotnet build Luna.Sdk.slnx -c Release
+      - run: dotnet pack src/Luna.Sdk/Luna.Sdk.csproj -c Release --no-build -o artifacts
+      - uses: actions/upload-artifact@v4
+        with:
+          name: nupkg
+          path: artifacts/*.nupkg
+      - name: Phát hành nuget.org
+        if: startsWith(github.ref, 'refs/tags/v')
+        env:
+          NUGET_API_KEY: ${{ secrets.NUGET_API_KEY }}
+        run: |
+          if [ -z "$NUGET_API_KEY" ]; then echo "Chưa có secret NUGET_API_KEY — bỏ qua phát hành."; exit 0; fi
+          dotnet nuget push "artifacts/*.nupkg" --source https://api.nuget.org/v3/index.json --api-key "$NUGET_API_KEY" --skip-duplicate
